@@ -1,5 +1,8 @@
 package baseball;
 
+import static org.assertj.core.api.Assertions.*;
+
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -27,28 +30,15 @@ public class GameTest {
         assertIllegalArgument("121");
     }
 
-    private void assertIllegalArgument(String guessNumber) {
-        try {
-            game.guess(guessNumber);
-            fail();
-        } catch (IllegalArgumentException e) {
-
-        }
-    }
-
     @Test
-    public void 입력값에_숫자_외의_뮸자가_입력될_경우() {
+    void returnSolvedResultIfMatchedNumber(){
+        game.question = "123";
+        GuessResult result = game.guess("123");
 
-    }
-
-    @Test
-    public void 입력값에_중복된_숫자가_입력될_경우() {
-
-    }
-
-    @Test
-    public void 숫자_세개가_전부_일치_할_경우_3_strike() {
-
+        assertThat(result).isNotNull();
+        assertThat(result.solved).isEqualTo(true);
+        assertThat(result.strikes).isEqualTo(3);
+        assertThat(result.balls).isEqualTo(0);
     }
 
     @Test
@@ -69,5 +59,15 @@ public class GameTest {
     @Test
     public void 볼과_스트라이크가_함께_있을_경우_1_strike_1_ball() {
 
+    }
+
+
+    private void assertIllegalArgument(String guessNumber) {
+        try {
+            game.guess(guessNumber);
+            Assertions.fail();
+        } catch (IllegalArgumentException e) {
+
+        }
     }
 }
