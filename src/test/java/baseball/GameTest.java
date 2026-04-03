@@ -23,15 +23,12 @@ public class GameTest {
 			game.guess(null);
 		});
 	}
-
-	@Test
-	public void 입력값이_없을_경우() {
-
-	}
 	
 	@Test
-	public void 입력값_자리수가_세자리가_아닐_경우() {
-
+	public void throwExceptionWhenInputIsBadFormat() {
+		assertThrows(IllegalArgumentException.class, () -> {
+			game.guess("12");
+		});
 	}
 	
 	@Test
