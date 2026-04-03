@@ -1,12 +1,32 @@
 package baseball;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GameTest {
+	private Game game;
+
+	@BeforeEach
+	void SetUp() {
+		game = new Game();
+	}
+
+	@Test
+	public void createGame() {
+		assertNotNull(game);
+	}
+
+	@Test
+	void throwExceptionWhenInputIsNull(){
+		assertThrows(IllegalArgumentException.class, () -> {
+			game.guess(null);
+		});
+	}
 
 	@Test
 	public void 입력값이_없을_경우() {
+
 	}
 	
 	@Test
